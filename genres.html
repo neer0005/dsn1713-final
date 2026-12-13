@@ -3,9 +3,245 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Genres</title>
+    <link rel="stylesheet" href="css/custom.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@12/swiper-bundle.min.css"/>
 </head>
 <body>
+    <header>
+        <nav class="navbar navbar-expand-lg bg-dark" data-bs-theme="dark">
+        <div class="container-fluid px-4">
+            <a class="navbar-brand" href="#"><img src="assets/icons/Logo.svg" alt="legend records logo" style="height: 40px; width: auto;"></a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse justify-content-end me-3" id="navbarNav">
+            <ul class="navbar-nav ps-lg-4 me-3">
+                <li class="nav-item">
+                <a class="nav-link" aria-current="page" href="index.html">Home</a>
+                </li>
+                <li class="nav-item">
+                <a class="nav-link active" href="#">Genres</a>
+                </li>
+                <li class="nav-item">
+                <a class="nav-link" href="#">About Us</a>
+                </li>
+            </ul>
+
+            <div class="d-inline-flex flex-column flex-lg-row">
+                <button type="button" class="btn btn-sm btn-primary"><img src="assets/icons/cart.svg" alt="lil cart"></button>
+            </div>
+            </div> 
+        </div>
+        </nav> 
+    </header>
+    <main>
+    <section class="py-4 px-3 px-md-5 mb-3 mt-3 bg-secondary rounded-1">
+    <h2 class="text-center mb-4">Jazz</h2>
+<!-- swiper library in use here -->
+    <div class="swiper">
+      <div class="swiper-wrapper align-items-center">
+        
+        <!-- Slide 1 -->
+        <div class="swiper-slide" data-title="Salt &amp; Sea">
+          <div class="album-card">
+            <img src="assets/images/genres-album-1-395.webp" alt="Salt & Sea album cover">
+          </div>
+        </div>
+
+        <!-- Slide 2 -->
+        <div class="swiper-slide" data-title="Aurora">
+          <div class="album-card">
+            <img src="assets/images/genres-album-2-395.webp" alt="Aurora album cover">
+          </div>
+        </div>
+
+        <!-- Slide 3 -->
+        <div class="swiper-slide" data-title="Melancholy Dreams">
+          <div class="album-card">
+            <img src="assets/images/genres-album-3-395.webp" alt="Melancholy Dreams album cover">
+          </div>
+        </div>
+
+      </div>
+
     
+      <p class="active-slide-title text-center fw-semibold small mt-3 mb-2">Aurora</p>
+
+      <!-- Pagination Dots -->
+      <div class="swiper-pagination"></div>
+    </div>
+  </section>
+
+    <section id="vendors" class="py-5 bg-secondary">
+      <div class="container-fluid px-3">
+        <h2 class="text-center mb-5">Rock/Pop</h2>
+
+        <div class="swiper">
+          <div class="swiper-wrapper">
+            <div class="swiper-slide">
+              <article class="card h-100 text-center">
+                <div class="card-body p-4">
+                  <h3 class="h5">Street food</h3>
+                  <p class="mb-0">Over 30 vendors serving dumplings, tacos, bannock, gelato and more.</p>
+                </div>
+              </article>
+            </div>
+            <div class="swiper-slide">
+              <article class="card h-100 text-center">
+                <div class="card-body p-4">
+                  <h3 class="h5">Local makers</h3>
+                  <p class="mb-0">Prints, ceramics, candles and clothing from artists across the region.</p>
+                </div>
+              </article>
+            </div>
+            <div class="swiper-slide">
+              <article class="card h-100 text-center">
+                <div class="card-body p-4">
+                  <h3 class="h5">Live music</h3>
+                  <p class="mb-0">Two stages with local bands and DJs from 7 pm until close.</p>
+                </div>
+              </article>
+            </div>
+          </div>
+          <div class="swiper-pagination"></div>
+        </div>
+    </section>
+
+    <section id="vendors" class="py-5 bg-secondary">
+      <div class="container-fluid px-3">
+        <h2 class="text-center mb-5">Folk</h2>
+
+        <div class="swiper">
+          <div class="swiper-wrapper">
+            <div class="swiper-slide">
+              <article class="card h-100 text-center">
+                <div class="card-body p-4">
+                  <h3 class="h5">Street food</h3>
+                  <p class="mb-0">Over 30 vendors serving dumplings, tacos, bannock, gelato and more.</p>
+                </div>
+              </article>
+            </div>
+            <div class="swiper-slide">
+              <article class="card h-100 text-center">
+                <div class="card-body p-4">
+                  <h3 class="h5">Local makers</h3>
+                  <p class="mb-0">Prints, ceramics, candles and clothing from artists across the region.</p>
+                </div>
+              </article>
+            </div>
+            <div class="swiper-slide">
+              <article class="card h-100 text-center">
+                <div class="card-body p-4">
+                  <h3 class="h5">Live music</h3>
+                  <p class="mb-0">Two stages with local bands and DJs from 7 pm until close.</p>
+                </div>
+              </article>
+            </div>
+          </div>
+          <div class="swiper-pagination"></div>
+        </div>
+    </section>
+
+    <section id="vendors" class="py-5 bg-secondary">
+      <div class="container-fluid px-3">
+        <h2 class="text-center mb-5">Hip-Hop</h2>
+
+        <div class="swiper">
+          <div class="swiper-wrapper">
+            <div class="swiper-slide">
+              <article class="card h-100 text-center">
+                <div class="card-body p-4">
+                  <h3 class="h5">Street food</h3>
+                  <p class="mb-0">Over 30 vendors serving dumplings, tacos, bannock, gelato and more.</p>
+                </div>
+              </article>
+            </div>
+            <div class="swiper-slide">
+              <article class="card h-100 text-center">
+                <div class="card-body p-4">
+                  <h3 class="h5">Local makers</h3>
+                  <p class="mb-0">Prints, ceramics, candles and clothing from artists across the region.</p>
+                </div>
+              </article>
+            </div>
+            <div class="swiper-slide">
+              <article class="card h-100 text-center">
+                <div class="card-body p-4">
+                  <h3 class="h5">Live music</h3>
+                  <p class="mb-0">Two stages with local bands and DJs from 7 pm until close.</p>
+                </div>
+              </article>
+            </div>
+          </div>
+          <div class="swiper-pagination"></div>
+        </div>
+    </section>
+
+
+
+    </main>
+    <footer class="site-footer p-4 bg-dark d-flex align-items-center">
+      <div class="container-fluid ps-2">
+        <div class="d-flex align-items-center justify-content-between">
+          <div>
+            <span class="text-light">&copy; 2026 Legend Records // Ottawa</span>
+          </div>
+      
+          <ul class="list-inline mb-0">
+            <li class="list-inline-item">
+              <a href="#"><img src="assets/icons/instagram.svg" alt="Instagram logo" width="35" height="auto"></a></li>
+            <li class="list-inline-item">
+              <a href="#"><img src="assets/icons/facebook.svg" alt="Facebook logo" width="35" height="auto"></a></li>
+          </ul>
+        </div>    
+      </div>
+    </footer>
+
+
+    
+
+
+ 
+<script src="node_modules/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/swiper@12/swiper-bundle.min.js"></script>
+<script>
+  document.querySelectorAll('.swiper').forEach((carousel) => {
+    const wrapper = carousel.querySelector('.swiper-wrapper');
+    const originalSlides = Array.from(wrapper.querySelectorAll('.swiper-slide'));
+    const titleEl = carousel.querySelector('.active-slide-title');
+    originalSlides.forEach((slide) => {
+      wrapper.appendChild(slide.cloneNode(true));
+    });
+
+    new Swiper(carousel, {
+      slidesPerView: 1,
+      spaceBetween: 20,
+      centeredSlides: true,
+      loop: true,
+      initialSlide: 1,
+      pagination: {
+        el: carousel.querySelector('.swiper-pagination'),
+        clickable: true
+      },
+      breakpoints: {
+        768: {
+          slidesPerView: 3,
+          spaceBetween: 24
+        }
+      },
+      on: {
+        init() {
+          const active = this.slides[this.activeIndex];
+          if (active && titleEl) titleEl.textContent = active.dataset.title || '';
+        },
+        slideChange() {
+          const active = this.slides[this.activeIndex];
+          if (active && titleEl) titleEl.textContent = active.dataset.title || '';
+        }
+      }
+    });
+  });
+</script>  
 </body>
 </html>
