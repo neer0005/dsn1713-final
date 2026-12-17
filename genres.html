@@ -36,27 +36,24 @@
         </nav> 
     </header>
     <main>
-    <section class="py-4 px-3 px-md-5 mb-3 mt-3 bg-secondary rounded-1">
+    <section class="py-4 px-3 px-md-5 mb-0 mt-3 bg-secondary rounded-1">
     <h2 class="text-center mb-4">Jazz</h2>
 <!-- swiper library in use here -->
     <div class="swiper">
-      <div class="swiper-wrapper align-items-center">
+      <div class="swiper-wrapper ">
         
-        <!-- Slide 1 -->
         <div class="swiper-slide" data-title="Salt &amp; Sea">
           <div class="album-card">
             <img src="assets/images/genres-album-1-395.webp" alt="Salt & Sea album cover">
           </div>
         </div>
 
-        <!-- Slide 2 -->
         <div class="swiper-slide" data-title="Aurora">
           <div class="album-card">
             <img src="assets/images/genres-album-2-395.webp" alt="Aurora album cover">
           </div>
         </div>
 
-        <!-- Slide 3 -->
         <div class="swiper-slide" data-title="Melancholy Dreams">
           <div class="album-card">
             <img src="assets/images/genres-album-3-395.webp" alt="Melancholy Dreams album cover">
@@ -66,10 +63,9 @@
       </div>
 
     
-      <p class="active-slide-title text-center fw-semibold small mt-3 mb-2">Aurora</p>
+      <p class="active-slide-title text-center fw-semibold small mt-4 mb-2">Aurora</p>
 
-      <!-- Pagination Dots -->
-      <div class="swiper-pagination"></div>
+      <div class="swiper-pagination mt-4"></div>
     </div>
   </section>
 
@@ -210,19 +206,33 @@
     const wrapper = carousel.querySelector('.swiper-wrapper');
     const originalSlides = Array.from(wrapper.querySelectorAll('.swiper-slide'));
     const titleEl = carousel.querySelector('.active-slide-title');
+
     originalSlides.forEach((slide) => {
       wrapper.appendChild(slide.cloneNode(true));
     });
 
-    new Swiper(carousel, {
-      slidesPerView: 1,
-      spaceBetween: 20,
-      centeredSlides: true,
+    function updateCenterFocus(swiperInstance) {
+      const centerSlide = swiperInstance.slides[swiperInstance.activeIndex + 1];
+
+      if (centerSlide && titleEl) {
+        titleEl.textContent = centerSlide.dataset.title || '';
+      }
+
+      const realCenterIndex = (swiperInstance.realIndex + 1) % originalSlides.length;
+      const bullets = carousel.querySelectorAll('.swiper-pagination-bullet');
+      bullets.forEach((bullet, idx) => {
+        bullet.classList.toggle('swiper-pagination-bullet-active', idx === realCenterIndex);
+      });
+    }
+
+    const swiper = new Swiper(carousel, {
+      slidesPerView: 3,
+      spaceBetween: 10,
       loop: true,
-      initialSlide: 1,
+      initialSlide: 0,
       pagination: {
         el: carousel.querySelector('.swiper-pagination'),
-        clickable: true
+        clickable: false
       },
       breakpoints: {
         768: {
@@ -232,16 +242,42 @@
       },
       on: {
         init() {
-          const active = this.slides[this.activeIndex];
-          if (active && titleEl) titleEl.textContent = active.dataset.title || '';
+          updateCenterFocus(this);
         },
         slideChange() {
-          const active = this.slides[this.activeIndex];
-          if (active && titleEl) titleEl.textContent = active.dataset.title || '';
+          updateCenterFocus(this);
         }
       }
     });
+    carousel.querySelectorAll('.swiper-pagination-bullet').forEach((bullet, idx) => {
+      if (idx < originalSlides.length) {
+        bullet.addEventListener('click', () => {
+          const totalOriginal = originalSlides.length;
+          const currentCenter = (swiper.realIndex + 1) % totalOriginal;
+
+          let diff = idx - currentCenter;
+          if (diff > totalOriginal / 2) diff -= totalOriginal;
+          if (diff < -totalOriginal / 2) diff += totalOriginal;
+
+          if (diff === -1) {
+            swiper.slidePrev();
+          } else if (diff === 1) {
+            swiper.slideNext();
+          }
+        });
+      }
+    });
+    carousel.addEventListener('click', (e) => {
+      const clickedSlide = e.target.closest('.swiper-slide');
+      if (!clickedSlide) return;
+
+      if (clickedSlide.classList.contains('swiper-slide-active')) {
+        swiper.slidePrev();
+      } else if (!clickedSlide.classList.contains('swiper-slide-next')) {
+        swiper.slideNext();
+      }
+    });
   });
-</script>  
+</script>
 </body>
 </html>
