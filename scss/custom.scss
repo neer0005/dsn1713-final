@@ -3,11 +3,11 @@
 
 
 
-$primary: #ffc87a;
+$primary: #ffc97d;
 $secondary: #fcecdb;
-$success: #A4D882;
+$success: #ddc6aa;
 $info: #59C1EF;
-$warning: #FFF689;
+$warning: #3d620e;
 $danger: #fc5f87;
 $light: #fefefe;
 $dark: #2b4509;
@@ -45,7 +45,7 @@ $font-family-sans-serif: 'Manrope', sans-serif;
     width: 10px;
     height: 10px;
     background: #edaa4c;
-    opacity: 0.35;
+    opacity: 0.50;
     transition: transform 0.2s ease, opacity 0.2s ease;
 
     @include media-breakpoint-up(md) {
