@@ -11927,4 +11927,8 @@ body, main, section {
   max-width: 100%;
 }
 
+footer img {
+  filter: brightness(0) invert(1);
+}
+
 /*# sourceMappingURL=custom.css.map */

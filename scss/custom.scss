@@ -91,3 +91,7 @@ body,main,section {
   min-width: 0;
   max-width: 100%;
 }
+
+footer img {
+  filter: brightness(0) invert(1);
+}
