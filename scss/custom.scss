@@ -92,6 +92,12 @@ body,main,section {
   max-width: 100%;
 }
 
+header {
+    position: relative;
+    z-index: 1030;
+}
+
+
 footer img {
   filter: brightness(0) invert(1);
 }
